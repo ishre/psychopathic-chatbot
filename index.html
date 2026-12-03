@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychometric Analyser · A playful personality reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="plankton" id="plankton"></div>
+<div class="wrap">
+  <nav class="top">
+    <a class="brand" href="index.html">Psychometric Analyser</a>
+    <a class="btn ghost" href="chat.html">Begin your reading</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Five questions · one playful reflection</span>
+      <h1>A little insight, with a touch of <em>stardust.</em></h1>
+      <p>Answer five everyday questions and get a thoughtful, astrology-inspired personality reading based on what you actually share. Keep what resonates; leave what doesn't.</p>
+      <div class="cta">
+        <a class="btn" href="chat.html">Begin the five questions</a>
+        <a class="btn ghost" href="#how">What to expect</a>
+      </div>
+    </div>
+    <div class="stage" id="chartStage">
+      <svg class="chart-art" viewBox="0 0 520 520" role="img" aria-label="An illustrated, astrology-inspired chart with a compass-like central star">
+        <defs>
+          <radialGradient id="chartCore" cx="50%" cy="42%">
+            <stop offset="0" stop-color="#f8e9c9"/>
+            <stop offset=".56" stop-color="#d8ae6f"/>
+            <stop offset="1" stop-color="#a96c45"/>
+          </radialGradient>
+          <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+        </defs>
+        <circle class="chart-glow" cx="260" cy="260" r="118" fill="#c08c55" opacity=".18" filter="url(#softGlow)"/>
+        <circle class="chart-ring outer" cx="260" cy="260" r="222"/>
+        <circle class="chart-ring" cx="260" cy="260" r="190"/>
+        <circle class="chart-ring inner" cx="260" cy="260" r="143"/>
+        <circle class="chart-ring" cx="260" cy="260" r="112"/>
+        <path class="chart-axis" d="M260 28v464M28 260h464M96 96l328 328M424 96 96 424"/>
+        <path class="chart-arc" d="M96 164a190 190 0 0 1 328 0M115 356a168 168 0 0 0 290 0"/>
+        <g class="chart-ticks">
+          <path d="M260 38v14M260 468v14M38 260h14M468 260h14M103 103l10 10M407 407l10 10M417 103l-10 10M113 407l-10 10"/>
+          <path d="M180 63l5 13M335 444l5 13M63 180l13 5M444 335l13 5M63 340l13-5M444 185l13-5M180 457l5-13M335 76l5-13"/>
+        </g>
+        <g class="chart-stars">
+          <path d="M260 73l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/>
+          <path d="M416 248l5 11 12 1-9 8 3 12-11-6-10 6 3-12-9-8 12-1z"/>
+          <path d="M105 248l5 11 12 1-9 8 3 12-11-6-10 6 3-12-9-8 12-1z"/>
+          <circle cx="163" cy="155" r="3"/><circle cx="362" cy="157" r="4"/>
+          <circle cx="157" cy="362" r="4"/><circle cx="359" cy="364" r="3"/>
+          <circle cx="260" cy="422" r="5"/>
+        </g>
+        <circle class="chart-center" cx="260" cy="260" r="68" fill="url(#chartCore)"/>
+        <path class="chart-sun" d="M260 211l12 35 35 14-35 12-12 35-12-35-35-12 35-14z"/>
+        <circle class="chart-center-dot" cx="260" cy="260" r="7"/>
+      </svg>
+      <span class="chart-caption">A mirror, not a map</span>
+      <button class="secret-star" id="secretStar" type="button" aria-label="Reveal a small cosmic note">✦</button>
+    </div>
+  </section>
+
+  <section class="facts" id="how">
+    <div class="fact"><span class="fact-num">01 / THE QUESTIONS</span><h3>Start with five prompts</h3><p>Share as much or as little as you like about choices, energy, and what matters to you.</p></div>
+    <div class="fact"><span class="fact-num">02 / THE READING</span><h3>Find a fresh perspective</h3><p>Get a symbolic archetype and a few possible patterns to reflect on—not a verdict about who you are.</p></div>
+    <div class="fact"><span class="fact-num">03 / YOUR TERMS</span><h3>You stay the expert on you</h3><p>Chat further, disagree, or correct the analyser. Your chat is saved in this browser; answers are sent to Google Gemini to generate the reading.</p></div>
+  </section>
+</div>
+<footer>Astrology-inspired entertainment, not validated psychometrics, therapy, diagnosis, or prediction.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// plankton
+const p=document.getElementById('plankton');
+for(let i=0;i<24;i++){const e=document.createElement('i');
+  e.style.left=Math.random()*100+'%';e.style.animationDuration=(10+Math.random()*16)+'s';
+  e.style.animationDelay=(-Math.random()*20)+'s';const s=3+Math.random()*6;e.style.width=e.style.height=s+'px';p.appendChild(e)}
+// Let the astrolabe lean gently toward the pointer.
+const stage=document.getElementById('chartStage');
+if(matchMedia('(pointer:fine)').matches)stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();stage.style.setProperty('--tilt-x',((e.clientX-r.left)/r.width-.5)*5+'deg');stage.style.setProperty('--tilt-y',((e.clientY-r.top)/r.height-.5)*-5+'deg')});
+stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--tilt-x','0deg');stage.style.setProperty('--tilt-y','0deg')});
+document.getElementById('secretStar').addEventListener('click',()=>{document.querySelector('.chart-art').classList.toggle('constellation-reveal');document.querySelector('.toast').textContent='The clearest sign is the one you choose for yourself.';document.querySelector('.toast').classList.add('visible');setTimeout(()=>document.querySelector('.toast').classList.remove('visible'),3200)});
+</script>
+</body>
+</html>

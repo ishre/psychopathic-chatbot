@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychometric Analyser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="chat">
+<div class="plankton" id="plankton"></div>
+<div class="app">
+  <div class="main">
+    <header class="bar">
+      <a href="index.html" class="icon-btn" aria-label="Home" style="display:grid;place-items:center;text-decoration:none">←</a>
+      <button class="orb" id="orb" data-mood="curious" style="--s:46px" type="button" aria-label="Tap five times for a small reminder">
+        <span class="eye l"></span><span class="eye r"></span><span class="mouth"></span>
+      </button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="who"><b id="name">Psychometric Analyser</b><span id="moodText">Reflective profile · for entertainment</span></div>
+      <div class="sound-controls">
+        <button class="icon-btn" id="soundBtn" title="Enable sound" aria-label="Enable sound" aria-pressed="false">×</button>
+        <input id="soundVolume" type="range" min="0.1" max="1" step="0.05" value="0.8" aria-label="Sound volume" title="Sound volume">
+      </div>
+      <button class="icon-btn" id="keyBtn" title="Change API key" aria-label="Change API key">⌘</button>
+      <button class="icon-btn" id="resetBtn" title="Start over" aria-label="Start over">↻</button>
+      <button class="icon-btn" id="notesToggle" aria-label="Field notes">☰</button>
+    </header>
+
+    <div id="log" aria-live="polite"></div>
+
+    <div class="starters" id="starters">
+      <button>Start the five-question interview</button>
+    </div>
+
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" placeholder="Write your answer here…" aria-label="Your answer"></textarea>
+      <button class="send" id="send" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <aside class="notes" id="notes">
+    <h2>Your reading</h2>
+    <p class="sub">A reflective snapshot, based on what you choose to share.</p>
+    <div class="progress-label"><span id="progressText">Interview progress</span><span id="progressCount">0 / 5</span></div>
+    <div class="progress-track"><span id="progressBar"></span></div>
+    <div class="mood"><span class="dot" id="moodDot"></span><span id="moodLabel">A new perspective</span></div>
+    <ul id="notesList"></ul>
+    <p class="empty" id="notesEmpty">Your reading notes will appear here as you chat.</p>
+  </aside>
+</div>
+
+<dialog id="keyDialog">
+  <h2>Add your Gemini API key</h2>
+  <p>Your key is saved in this browser and sent only to Google. Your interview answers are also sent to Gemini to generate your reading. Get a free key at aistudio.google.com/apikey.</p>
+  <input id="keyInput" type="password" placeholder="AIza…" autocomplete="off">
+  <div style="display:flex;gap:10px">
+    <button class="btn ghost" id="keyCancel" type="button" style="flex:1;justify-content:center">Cancel</button>
+    <button class="btn" id="keySave" type="button" style="flex:2;justify-content:center">Save key</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
